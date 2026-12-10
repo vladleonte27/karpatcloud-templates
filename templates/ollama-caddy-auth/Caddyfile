@@ -1,0 +1,5 @@
+llm.example.eu {
+  @unauth not header Authorization "Bearer REPLACE_WITH_64_HEX_TOKEN"
+  respond @unauth "Unauthorized" 401
+  reverse_proxy 127.0.0.1:11434
+}

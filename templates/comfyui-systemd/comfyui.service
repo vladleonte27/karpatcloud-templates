@@ -1,0 +1,14 @@
+[Unit]
+Description=ComfyUI Dedicated GPU Server (localhost only)
+After=network-online.target
+
+[Service]
+Type=simple
+User=app
+WorkingDirectory=/home/app/ComfyUI
+ExecStart=/home/app/ComfyUI/.venv/bin/python main.py --listen 127.0.0.1 --port 8188 --highvram
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
